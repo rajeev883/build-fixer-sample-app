@@ -1,0 +1,63 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The checks only need to read the code.
+permissions:
+  contents: read
+
+# A new push to a pull request stops the older run. Runs on main always finish.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Actions are pinned to a full commit ID, because a version tag can be moved to other code.
+jobs:
+  python:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      # Show every problem at once instead of stopping at the first one.
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint
+            command: uv run --locked ruff check --output-format=github && uv run --locked ruff format --check
+          - name: Types
+            command: uv run --locked mypy
+          - name: Tests
+            command: uv run --locked pytest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.9"
+          require-checksums: true
+          python-version: "3.13"
+          enable-cache: true
+      - name: Run ${{ matrix.name }}
+        run: ${{ matrix.command }}
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: docker build --tag sample-shop .
+      - name: Start the app
+        run: docker run --detach --name sample-shop --publish 8000:8000 sample-shop
+      - name: Check that the app answers
+        run: curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/health
+      - name: Show the app's log
+        if: always()
+        run: docker logs sample-shop

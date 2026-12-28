@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.33"]
+build-backend = "hatchling.build"
+
+[project]
+name = "build-fixer-sample-app"
+version = "0.0.0"
+description = "A tiny shop API whose builds are broken on purpose."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.169.1",
+    "pydantic-settings>=2.16",
+    "uvicorn>=0.58.0",
+]
+
+# Tools for checking the code. They are not needed to run the app.
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "mypy>=2.5",
+    "pytest>=9.2",
+    "ruff>=0.17.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sample_shop"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# E, F: basic mistakes. I: import order. UP: old Python style.
+# B: likely bugs. S: security mistakes.
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# pytest tests are written with "assert", which rule S101 forbids elsewhere.
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest]
+testpaths = ["tests"]
+strict = true
