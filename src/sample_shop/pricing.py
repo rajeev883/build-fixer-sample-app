@@ -21,7 +21,7 @@ def make_quote(unit_price_paise: int, quantity: int, settings: Settings) -> Quot
     """Take off the discount first, then add tax to what is left."""
     subtotal = unit_price_paise * quantity
     discount = 0
-    if subtotal >= settings.discount_from_paise:
+    if subtotal > settings.discount_from_paise:
         discount = percent_of(subtotal, settings.discount_percent)
     tax = percent_of(subtotal - discount, settings.tax_percent)
     return Quote(
