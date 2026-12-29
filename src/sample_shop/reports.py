@@ -22,7 +22,7 @@ def sales_per_day(orders: Iterable[Order]) -> dict[str, int]:
     """Return the total of each day in paise, oldest day first."""
     totals: Counter[str] = Counter()
     for order in orders:
-        totals[order.created_at.astimezone(INDIA).date().isoformat()] += order.total_paise
+        totals[order.created_at.date().isoformat()] += order.total_paise
     return dict(sorted(totals.items()))
 
 
