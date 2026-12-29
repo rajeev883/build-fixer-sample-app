@@ -1,7 +1,6 @@
 """Numbers about past orders, for the owner of the shop."""
 
-from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections import Counter, Iterable, Sequence
 from datetime import datetime, timedelta, timezone
 
 from pydantic import BaseModel
