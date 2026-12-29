@@ -1,3 +1,4 @@
+import time
 from datetime import UTC, datetime
 
 from sample_shop.reports import Order, average_order, best_sellers, page, sales_per_day
@@ -17,6 +18,14 @@ def test_sales_are_added_for_each_day_in_india() -> None:
     orders = [order(total=300, hour=20), order(total=100), order(total=50)]
 
     assert sales_per_day(orders) == {"2026-11-03": 150, "2026-11-04": 300}
+
+
+def test_daily_report_is_fast() -> None:
+    orders = [order(total=number) for number in range(2_000)]
+
+    start = time.perf_counter()
+    sales_per_day(orders)
+    assert time.perf_counter() - start < 0.0015
 
 
 def test_best_sellers_count_pieces_and_not_orders() -> None:
