@@ -3,7 +3,7 @@ name: Checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "case/**"]
 
 # The checks only need to read the code.
 permissions:
