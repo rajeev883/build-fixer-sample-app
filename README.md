@@ -13,7 +13,7 @@ The `main` branch should always be green. Broken builds live on other branches a
 | `POST /quotes` | Works out the price of an order, with discount and tax |
 | `GET /shipping` | Works out what it costs to send an order |
 
-Prices are in paise (100 paise = 1 rupee). Products are kept in memory, so there is no database.
+Prices are whole numbers in paise (100 paise = 1 rupee). Products are kept in memory, so there is no database.
 
 The folder `src/sample_shop/` also has small parts that the API does not use yet: coupons, stock, receipts, sales reports and a cache. Each one has its own tests.
 
