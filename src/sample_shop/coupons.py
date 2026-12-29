@@ -27,7 +27,7 @@ COUPONS = {
 }
 
 
-def find_coupon(code: str) -> Coupon | None:
+def find_coupon(code: str) -> Coupon:
     """Customers type codes by hand, so spaces around them and small letters are fine."""
     return COUPONS.get(code.strip().upper())
 
