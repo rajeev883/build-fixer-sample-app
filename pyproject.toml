@@ -43,5 +43,5 @@ strict = true
 files = ["src", "tests"]
 
 [tool.pytest]
-testpaths = ["tests"]
+testpath = ["tests"]
 strict = true
