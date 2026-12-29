@@ -14,6 +14,8 @@ SETTINGS = Settings(tax_percent=18, discount_percent=10, discount_from_paise=100
         (1_000, 0, 0),
         (149, 1, 1),  # 1.49 rounds down
         (150, 1, 2),  # 1.50 rounds up
+        (120, 1, 2),  # 1.20 is rounded too
+        (250, 1, 3),  # 2.50 rounds up
     ],
 )
 def test_percent_of_rounds_to_nearest_paisa(amount: int, percent: int, expected: int) -> None:
