@@ -23,7 +23,7 @@ def make_quote(unit_price_paise: int, quantity: int, settings: Settings) -> Quot
     discount = 0
     if subtotal >= settings.discount_from_paise:
         discount = percent_of(subtotal, settings.discount_percent)
-    tax = percent_of(subtotal - discount, settings.tax_percent)
+    tax = percent_of(subtotal, settings.tax_percent)
     return Quote(
         subtotal_paise=subtotal,
         discount_paise=discount,
