@@ -7,7 +7,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 COPY README.md ./
-COPY src ./src
+COPY source ./src
 RUN uv sync --locked --no-dev --no-editable
 
 # Step 2: a clean image with only what is needed to run.
