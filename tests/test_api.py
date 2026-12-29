@@ -32,6 +32,12 @@ def test_quote_for_a_product() -> None:
     }
 
 
+def test_quote_for_one_pen() -> None:
+    response = client.post("/quotes", json={"product_id": "pen", "quantity": 1})
+
+    assert response.json()["total_paise"] == 1_239
+
+
 def test_unknown_product_is_not_found() -> None:
     response = client.post("/quotes", json={"product_id": "rocket", "quantity": 1})
 
