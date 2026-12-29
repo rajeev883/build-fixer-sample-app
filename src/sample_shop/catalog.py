@@ -10,6 +10,7 @@ class Product(BaseModel):
     price_paise: int
 
 
+# The key is the ID of the product.
 PRODUCTS = {
     product.id: product
     for product in (
