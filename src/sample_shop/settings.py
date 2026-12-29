@@ -11,3 +11,4 @@ class Settings(BaseSettings):
     discount_percent: int = Field(default=10, ge=0, le=100)
     # An order gets the discount when its subtotal reaches this amount.
     discount_from_paise: int = Field(default=100_000, ge=0)
+    max_quantity: int = Field(ge=1)

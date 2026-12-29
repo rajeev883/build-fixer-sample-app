@@ -56,3 +56,4 @@ All settings are optional. A wrong value stops the app when it starts.
 | `SHOP_TAX_PERCENT` | 18 | Tax added to each order |
 | `SHOP_DISCOUNT_PERCENT` | 10 | Discount on large orders |
 | `SHOP_DISCOUNT_FROM_PAISE` | 100000 | Subtotal at which the discount starts |
+| `SHOP_MAX_QUANTITY` | 100 | Most pieces in one order |
