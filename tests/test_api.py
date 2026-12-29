@@ -44,3 +44,21 @@ def test_quantity_outside_the_limits_is_rejected(quantity: int) -> None:
     response = client.post("/quotes", json={"product_id": "pen", "quantity": quantity})
 
     assert response.status_code == 422
+
+
+def test_shipping_fee() -> None:
+    response = client.get(
+        "/shipping", params={"pincode": "302001", "subtotal_paise": 10_000, "weight_grams": 500}
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {"fee_paise": 6_000}
+
+
+def test_wrong_pincode_is_rejected() -> None:
+    response = client.get(
+        "/shipping", params={"pincode": "3020", "subtotal_paise": 10_000, "weight_grams": 500}
+    )
+
+    assert response.status_code == 422
+    assert response.json() == {"detail": "A PIN code has six digits"}

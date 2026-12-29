@@ -1,11 +1,12 @@
 """The web API."""
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from sample_shop.catalog import PRODUCTS, Product
 from sample_shop.pricing import Quote, make_quote
 from sample_shop.settings import Settings
+from sample_shop.shipping import shipping_fee, zone_for_pincode
 
 app = FastAPI(title="Sample Shop")
 
@@ -34,3 +35,14 @@ def create_quote(request: QuoteRequest) -> Quote:
     if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
     return make_quote(product.price_paise, request.quantity, settings)
+
+
+@app.get("/shipping")
+def get_shipping_fee(
+    pincode: str, subtotal_paise: int = Query(ge=0), weight_grams: int = Query(gt=0)
+) -> dict[str, int]:
+    try:
+        zone = zone_for_pincode(pincode)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    return {"fee_paise": shipping_fee(subtotal_paise, weight_grams, zone)}
