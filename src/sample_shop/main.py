@@ -1,5 +1,6 @@
 """The web API."""
 
+import httpx2
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
@@ -21,7 +22,7 @@ class QuoteRequest(BaseModel):
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": "ok", "http": httpx2.__version__}
 
 
 @app.get("/products")
