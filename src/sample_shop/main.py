@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from sample_shop.catalog import PRODUCTS, Product
-from sample_shop.pricing import Quote, make_quote
+from sample_shop.prices import Quote, make_quote
 from sample_shop.settings import Settings
 from sample_shop.shipping import shipping_fee, zone_for_pincode
 
