@@ -26,6 +26,7 @@ def health() -> dict[str, str]:
 
 @app.get("/products")
 def list_products() -> list[Product]:
+    """All products, in the order of the catalog."""
     return list(PRODUCTS.values())
 
 
