@@ -1,6 +1,6 @@
 """Coupon codes that lower the price of an order."""
 
-from datetime import date
+from datetime import date, timedelta
 
 from pydantic import BaseModel
 
