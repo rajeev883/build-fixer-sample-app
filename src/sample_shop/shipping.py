@@ -18,7 +18,7 @@ class Zone(StrEnum):
 ZONE_EXTRA_PAISE = {Zone.CITY: 0, Zone.COUNTRY: 2_000, Zone.REMOTE: 6_000}
 
 
-def zone_for_pincode(pincode: str) -> Zone:
+def find_zone(pincode: str) -> Zone:
     """Return the zone of a six-digit PIN code."""
     if len(pincode) != 6 or not pincode.isdigit():
         raise ValueError("A PIN code has six digits")

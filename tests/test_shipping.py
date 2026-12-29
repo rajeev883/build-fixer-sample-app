@@ -1,6 +1,6 @@
 import pytest
 
-from sample_shop.shipping import Zone, shipping_fee, zone_for_pincode
+from sample_shop.shipping import Zone, find_zone, shipping_fee
 
 
 @pytest.mark.parametrize(
@@ -8,13 +8,13 @@ from sample_shop.shipping import Zone, shipping_fee, zone_for_pincode
     [("560001", Zone.CITY), ("302001", Zone.COUNTRY), ("744101", Zone.REMOTE)],
 )
 def test_zone_of_a_pincode(pincode: str, zone: Zone) -> None:
-    assert zone_for_pincode(pincode) == zone
+    assert find_zone(pincode) == zone
 
 
 @pytest.mark.parametrize("pincode", ["", "56000", "5600011", "56000a"])
 def test_wrong_pincode_is_refused(pincode: str) -> None:
     with pytest.raises(ValueError, match="six digits"):
-        zone_for_pincode(pincode)
+        find_zone(pincode)
 
 
 @pytest.mark.parametrize(
