@@ -21,6 +21,7 @@ class QuoteRequest(BaseModel):
 
 @app.get("/health")
 def health() -> dict[str, str]:
+    """Used by the checks to see if the app has started."""
     return {"status": "ok"}
 
 
