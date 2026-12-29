@@ -15,7 +15,7 @@ class TimedCache[Value]:
         now = self._clock()
         if key in self._saved:
             saved_at, value = self._saved[key]
-            if now - saved_at < self._seconds:
+            if now - saved_at <= self._seconds:
                 return value
         value = load()
         self._saved[key] = (now, value)
