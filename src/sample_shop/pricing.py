@@ -14,7 +14,7 @@ class Quote(BaseModel):
 
 def percent_of(amount_paise: int, percent: int) -> int:
     """Return a percentage of an amount, rounded to the nearest paisa (half goes up)."""
-    return (amount_paise * percent + 50) // 100
+    return amount_paise * percent // 100
 
 
 def make_quote(unit_price_paise: int, quantity: int, settings: Settings) -> Quote:
