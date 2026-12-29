@@ -40,6 +40,13 @@ def test_returned_pieces_can_be_sold_again() -> None:
     assert stock.available("notebook") == 1
 
 
+def test_first_product_to_order_again() -> None:
+    stock = Stock({"pen": 0, "notebook": 0, "backpack": 0, "pencil": 0})
+    names = set(stock.low(limit=1))
+
+    assert next(iter(names)) == "backpack"
+
+
 def test_products_that_run_low() -> None:
     stock = Stock({"pen": 4, "notebook": 5, "backpack": 0})
 
