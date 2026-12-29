@@ -36,7 +36,7 @@ This is optional, because GitHub runs the checks. You need [uv](https://docs.ast
 uv run uvicorn sample_shop.main:app --reload
 ```
 
-Then open <http://localhost:8000/docs> to try the API in the browser. Press `Ctrl+C` to stop it.
+Then open <http://localhost:8000/docs> to try the API in the browser. Press `Ctrl+C` in the terminal to stop it.
 
 To run the checks:
 
