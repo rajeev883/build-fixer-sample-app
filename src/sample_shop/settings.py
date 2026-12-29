@@ -5,7 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="SHOP_")
+    model_config = SettingsConfigDict(env_prefix="STORE_")
 
     tax_percent: int = Field(default=18, ge=0, le=100)
     discount_percent: int = Field(default=10, ge=0, le=100)
