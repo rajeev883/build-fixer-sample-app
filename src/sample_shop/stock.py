@@ -29,4 +29,7 @@ class Stock:
 
     def low(self, limit: int) -> list[str]:
         """Return the products with fewer pieces than the limit, in alphabetical order."""
-        return sorted(product_id for product_id, left in self._pieces.items() if left < limit)
+        return sorted(
+            product_id
+            for product_id, left in self._pieces.items() if left < limit
+        )
