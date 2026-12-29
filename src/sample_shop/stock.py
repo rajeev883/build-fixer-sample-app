@@ -20,7 +20,6 @@ class Stock:
         for product_id, quantity in wanted.items():
             if quantity > self.available(product_id):
                 raise OutOfStockError(f"Only {self.available(product_id)} of {product_id} left")
-        for product_id, quantity in wanted.items():
             self._pieces[product_id] -= quantity
 
     def give_back(self, returned: Mapping[str, int]) -> None:
