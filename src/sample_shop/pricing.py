@@ -4,6 +4,8 @@ from pydantic import BaseModel
 
 from sample_shop.settings import Settings
 
+MAX_PERCENT = 100
+
 
 class Quote(BaseModel):
     subtotal_paise: int
