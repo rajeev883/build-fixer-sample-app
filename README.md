@@ -8,7 +8,7 @@ A small shop API that is broken on purpose. It is the test object of [AI Build-F
 
 | What | Where |
 | --- | --- |
-| A broken build | [Pull request 3](https://github.com/rajeev883/build-fixer-sample-app/pull/3): the tax was calculated before the discount |
+| A broken build | [This failed run](https://github.com/rajeev883/build-fixer-sample-app/actions/runs/52417304893) of [pull request 3](https://github.com/rajeev883/build-fixer-sample-app/pull/3): the tax was calculated before the discount. The pull request is green now, because it holds the fix |
 | The fix of the agent | [Pull request 4](https://github.com/rajeev883/build-fixer-sample-app/pull/4), merged by a person |
 | 30 broken builds with known answers | [The branches `case/01` to `case/30`](https://github.com/rajeev883/build-fixer-sample-app/branches/all?query=case%2F). They measure how good the agent is, see [the evaluation](https://github.com/rajeev883/ai-build-fixer/blob/main/evaluation/README.md) |
 
