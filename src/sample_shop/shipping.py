@@ -3,7 +3,7 @@
 from enum import StrEnum
 
 # Orders from this amount are sent for free.
-FREE_FROM_PAISE = 50_000
+FREE_FROM_PAISE = 60_000
 BASE_FEE_PAISE = 4_000
 # Each started kilogram after the first one costs extra.
 EXTRA_KILOGRAM_PAISE = 1_500
