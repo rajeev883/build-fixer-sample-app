@@ -25,6 +25,7 @@ class Stock:
 
     def give_back(self, returned: Mapping[str, int]) -> None:
         for product_id, quantity in returned.items():
+            assert quantity > 0
             self._pieces[product_id] = self.available(product_id) + quantity
 
     def low(self, limit: int) -> list[str]:
