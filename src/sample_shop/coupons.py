@@ -34,6 +34,6 @@ def find_coupon(code: str) -> Coupon | None:
 
 def coupon_discount(coupon: Coupon, subtotal_paise: int, today: date) -> int:
     """Return what the coupon takes off, but never more than the order costs."""
-    if today > coupon.valid_until or subtotal_paise < coupon.min_subtotal_paise:
+    if today >= coupon.valid_until or subtotal_paise < coupon.min_subtotal_paise:
         return 0
     return min(coupon.amount_paise, subtotal_paise)
