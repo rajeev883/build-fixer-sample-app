@@ -1,8 +1,18 @@
 # build-fixer-sample-app
 
-A tiny shop API that we break on purpose. [AI Build-Fixer](https://github.com/rajeev883/ai-build-fixer) is an AI agent that will read the failed builds of this app, find the cause and suggest a fix.
+[![Checks](https://github.com/rajeev883/build-fixer-sample-app/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/rajeev883/build-fixer-sample-app/actions/workflows/checks.yml)
 
-The `main` branch should always be green. Broken builds live on other branches and are never merged.
+A small shop API that is broken on purpose. It is the test object of [AI Build-Fixer](https://github.com/rajeev883/ai-build-fixer), an AI agent that reads a failed build, finds the cause and opens a pull request with a tested fix.
+
+**Start with [the main project](https://github.com/rajeev883/ai-build-fixer).** This repository shows what the agent works on:
+
+| What | Where |
+| --- | --- |
+| A broken build | [This failed run](https://github.com/rajeev883/build-fixer-sample-app/actions/runs/52417304893) of [pull request 3](https://github.com/rajeev883/build-fixer-sample-app/pull/3): the tax was calculated before the discount. The pull request is green now, because it holds the fix |
+| The fix of the agent | [Pull request 4](https://github.com/rajeev883/build-fixer-sample-app/pull/4), merged by a person |
+| 30 broken builds with known answers | [The branches `case/01` to `case/30`](https://github.com/rajeev883/build-fixer-sample-app/branches/all?query=case%2F). They measure how good the agent is, see [the evaluation](https://github.com/rajeev883/ai-build-fixer/blob/main/evaluation/README.md) |
+
+The `main` branch should always be green. The broken builds are never merged into it, so red checks on other branches are normal here.
 
 ## What the app does
 
@@ -56,3 +66,7 @@ All settings are optional. A wrong value stops the app when it starts.
 | `SHOP_TAX_PERCENT` | 18 | Tax added to each order |
 | `SHOP_DISCOUNT_PERCENT` | 10 | Discount on large orders |
 | `SHOP_DISCOUNT_FROM_PAISE` | 100000 | Subtotal at which the discount starts |
+
+## License
+
+[MIT](LICENSE)
