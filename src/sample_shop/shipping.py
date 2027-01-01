@@ -32,7 +32,7 @@ def zone_for_pincode(pincode: str) -> Zone:
 def shipping_fee(subtotal_paise: int, weight_grams: int, zone: Zone) -> int:
     """Remote places always pay the extra for their zone, also when shipping is free."""
     extra = ZONE_EXTRA_PAISE[zone]
-    if subtotal_paise > FREE_FROM_PAISE:
+    if subtotal_paise >= FREE_FROM_PAISE:
         return extra if zone == Zone.REMOTE else 0
     kilograms = max(1, -(-weight_grams // 1000))
     return BASE_FEE_PAISE + (kilograms - 1) * EXTRA_KILOGRAM_PAISE + extra
